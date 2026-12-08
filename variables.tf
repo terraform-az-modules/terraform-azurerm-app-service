@@ -275,7 +275,12 @@ variable "linux_app_stack" {
     })
   })
   default     = null
-  description = "Linux app service stack and Docker configuration"
+  description = "Linux app service stack and Docker configuration. Required when `os_type` is `Linux`."
+
+  validation {
+    condition     = var.os_type != "Linux" || var.linux_app_stack != null
+    error_message = "`linux_app_stack` is required when `os_type` is `Linux`."
+  }
 }
 
 variable "windows_app_stack" {
@@ -298,7 +303,12 @@ variable "windows_app_stack" {
     })
   })
   default     = null
-  description = "Windows app service stack and Docker configuration"
+  description = "Windows app service stack and Docker configuration. Required when `os_type` is `Windows` or `WindowsContainer`."
+
+  validation {
+    condition     = var.os_type == "Linux" || var.windows_app_stack != null
+    error_message = "`windows_app_stack` is required when `os_type` is `Windows` or `WindowsContainer`."
+  }
 }
 
 variable "app_settings" {
