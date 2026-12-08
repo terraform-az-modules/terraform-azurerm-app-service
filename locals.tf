@@ -10,7 +10,7 @@ locals {
     container_registry_use_managed_identity = false
   }
 
-  effective_service_plan_id = var.existing_service_plan_id != null ? var.existing_service_plan_id : azurerm_service_plan.main[0].id
+  effective_service_plan_id = var.existing_service_plan_id != null ? var.existing_service_plan_id : one(azurerm_service_plan.main[*].id)
 
   site_config = merge(local.default_site_config, var.site_config)
 
