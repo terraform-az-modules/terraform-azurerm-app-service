@@ -36,7 +36,7 @@ module "vnet" {
 ##-----------------------------------------------------------------------------
 module "subnet" {
   source               = "terraform-az-modules/subnet/azurerm"
-  version              = "1.0.3"
+  version              = "1.0.4"
   environment          = "qa"
   resource_group_name  = module.resource_group.resource_group_name
   location             = module.resource_group.resource_group_location
@@ -84,7 +84,7 @@ module "subnet" {
 ##-----------------------------------------------------------------------------
 module "subnet-ep" {
   source               = "terraform-az-modules/subnet/azurerm"
-  version              = "1.0.3"
+  version              = "1.0.4"
   environment          = "qa"
   resource_group_name  = module.resource_group.resource_group_name
   location             = module.resource_group.resource_group_location
